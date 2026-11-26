@@ -29,9 +29,9 @@
 .f-im{--s-bg:#2b1f1a;--s-fg:#fff;--s-mu:#f1e2d6;--s-ac:#ffd1b0;--s-font:system-ui,sans-serif;--s-head:Georgia,serif;--s-gap:0;--s-r:0;--pic:#d9b79a;--pot:#7a2f17;--pot2:#5a210f}
 .f-im .fs-grid{margin:0 calc(-1 * clamp(18px,4vw,44px)) 0}
 .f-im .fs-hero{margin-bottom:24px}
-.f-mn{--s-bg:#fff;--s-fg:#222;--s-mu:#777;--s-ac:#222;--s-font:system-ui,sans-serif;--s-head:system-ui,sans-serif;--s-gap:28px;--s-r:0;--pic:#f3f3f1;--pot:#999;--pot2:#777}
+.f-mn{--s-bg:#fff;--s-fg:#222;--s-mu:#6b6b6b;--s-ac:#222;--s-font:system-ui,sans-serif;--s-head:system-ui,sans-serif;--s-gap:28px;--s-r:0;--pic:#f3f3f1;--pot:#999;--pot2:#6b6b6b}
 .f-mn .fs-h{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:400}
-.f-mn .fs-nav{font-size:.8rem;color:#777}
+.f-mn .fs-nav{font-size:.8rem;color:#6b6b6b}
 .f-mn .fs-grid{grid-template-columns:repeat(3,1fr)}
 .st{list-style:none;counter-reset:s;padding:0;margin:20px 0 0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 .st li{counter-increment:s;border-top:3px solid var(--accent);padding-top:12px}
