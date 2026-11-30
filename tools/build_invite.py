@@ -28,8 +28,11 @@ def site(k, name):
 <div class="fs-grid">{pic("bowl")}{pic("mug")}{pic("vase")}</div>
 <p class="fs-c">Orders and visits: hello@maraquill.example</p>
 </div></div>'''
-cards = "\n".join(f'''<article class="dz" aria-labelledby="dz-{k}"><div class="dz-t"><h3 id="dz-{k}"><span class="dz-n">{i+1}</span> {name}</h3><p class="dz-d">{d} <span class="dz-b">{b}</span></p></div>
+cards = "\n".join(f'''<article class="dz" id="view-{k}" aria-labelledby="dz-{k}"><div class="dz-t"><h3 id="dz-{k}"><span class="dz-n">{i+1}</span> {name}</h3><p class="dz-d">{d} <span class="dz-b">{b}</span></p></div>
 {site(k,name)}</article>''' for i,(k,name,d,b) in enumerate(DESIGNS))
+def thumb(k,name):
+    return f'<li><a class="th f-{k}" href="#view-{k}"><span class="th-p"><span class="th-h">Mara Quill</span><span class="th-g">{pic("bowl")}{pic("mug")}{pic("vase")}</span></span><span class="th-n">{name}</span></a></li>'
+thumbs = "\n".join(thumb(k,n) for k,n,_,_ in DESIGNS)
 HTML = f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -57,8 +60,11 @@ HTML = f'''<!doctype html>
 </div></section>
 <section class="sec alt" id="designs" aria-labelledby="dz-title"><div class="w">
 <h2 id="dz-title">One site, five designs.</h2>
-<p class="lead">One site, five designs. The same words and photos each time; only the design changes.</p>
+<p class="lead">The same words and pictures each time; only the design changes.</p>
 <p class="fine">Example site (fictional). Mara Quill is made up to show the work and is not a real person.</p>
+<ul class="ths" aria-label="The five designs">
+{thumbs}
+</ul>
 <div class="dzs">
 {cards}
 </div></div></section>
@@ -88,7 +94,7 @@ HTML = f'''<!doctype html>
 </main>
 <footer class="ft ft-short"><div class="w">
 <p><a href="../index.html">Sovereign Website</a> &middot; <a href="../how-it-works.html">How it works</a> &middot; <a href="../trust.html">Trust</a></p>
-<p class="fine" style="color:inherit"><strong>Where things stand:</strong> the hosted service under this name does not exist yet. Static files: no scripts, no forms, no cookies, no tracking.</p>
+<p class="fine" style="color:inherit">Static files: no scripts, no forms, no cookies, no tracking.</p>
 </div></footer>
 </body>
 </html>
