@@ -43,7 +43,7 @@ for f in sorted(SITE.rglob("*.html")):
     rel = f.relative_to(SITE)
     if rel.parts[0] == "designs" and rel.stem.split("-")[0] in {str(n) for n, *_ in ROUND + ROUND2}:
         continue
-    if rel.as_posix() == "index.html":  # the landing page carries no design review (outreach.b brief, Dinis, 26 Nov); the review lives at /designs/
+    if rel.as_posix() in ("index.html", "pt/index.html"):  # the landing page carries no design review (outreach.b brief, Dinis, 26 Nov); the review lives at /designs/
         continue
     if rel.parts[0] in ("for", "abp"):  # sector pages are emailed links, not part of the pick (a.design, 25 Nov)
         continue
