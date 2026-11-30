@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fills the generated sections of site/home-preview.html (the new home page, until it is swapped into index.html):
+"""Fills the generated sections of site/index.html (the home page):
 the five designs of one fictional site (from tools/build_invite.py, shown as CSS-only tabs) and the strip of real sites.
 Run after editing build_invite.py; idempotent (the block sits between <!-- showcase:start --> and <!-- showcase:end -->)."""
 import re, sys
@@ -53,7 +53,7 @@ BLOCK = f'''<!-- showcase:start -->
     </div>
   </section>
 <!-- showcase:end -->'''
-p = ROOT / "home-preview.html"; s = p.read_text(encoding="utf-8")
+p = ROOT / "index.html"; s = p.read_text(encoding="utf-8")
 if "<!-- showcase:start -->" in s:
     s = re.sub(r"<!-- showcase:start -->.*?<!-- showcase:end -->", lambda m: BLOCK, s, flags=re.S)
 else:
