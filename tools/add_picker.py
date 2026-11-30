@@ -38,10 +38,12 @@ def block(prefix, current):
 </details> <span class="pk-line">{line} <a href="{prefix}designs/index.html">All designs</a></span></div>
 <!-- picker:end -->'''
 
-remove = "--remove" in sys.argv
+remove = True  # the picker is retired everywhere except designs/index.html (outreach.b, Dinis, 30 Nov): it is internal review, not for visitors
 for f in sorted(SITE.rglob("*.html")):
     rel = f.relative_to(SITE)
     if rel.parts[0] == "designs" and rel.stem.split("-")[0] in {str(n) for n, *_ in ROUND + ROUND2}:
+        continue
+    if rel.as_posix() == "designs/index.html":  # the one review page keeps its picker
         continue
     if rel.as_posix() in ("index.html", "pt/index.html"):  # the landing page carries no design review (outreach.b brief, Dinis, 26 Nov); the review lives at /designs/
         continue
