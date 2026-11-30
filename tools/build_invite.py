@@ -99,5 +99,6 @@ HTML = f'''<!doctype html>
 </body>
 </html>
 '''
-open("site/invite/index.html","w").write(HTML)
-print("ok")
+if __name__ == "__main__":
+    open("site/invite/index.html","w").write(HTML)
+    print("ok")
